@@ -1,6 +1,6 @@
 const rawBaseUrl = (import.meta.env.VITE_API_URL || "").trim();
 
-const PROD_FALLBACK_BASE = "https://ayurdiet-backend-cah4.onrender.com";
+const PROD_FALLBACK_BASE = "https://ayur-diet-pro-backend.vercel.app";
 
 function toApiBase(raw) {
   try {
@@ -169,7 +169,10 @@ export const api = {
 
   // Foods & Templates
   foods: (params = {}) => {
-    const q = new URLSearchParams(params).toString();
+    const cleanParams = Object.fromEntries(
+      Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== "")
+    );
+    const q = new URLSearchParams(cleanParams).toString();
     return request(`/foods${q ? `?${q}` : ""}`);
   },
   foodCategories: () => request("/foods/categories"),
